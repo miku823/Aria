@@ -1,0 +1,20 @@
+{
+  "name": "aria-music-player",
+  "productName": "Aria",
+  "version": "1.0.0",
+  "description": "Aria 音乐播放器",
+  "main": "main.js",
+  "author": "Aria",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-packager . Aria --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/icon.ico --app-version=1.0.0 --ignore=\"^/dist($|/)\" --ignore=\"^/build-icon\\.(js|ps1)$\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
+  },
+  "dependencies": {
+    "@yakult-green-tea/qq-music-api": "^3.3.9"
+  }
+}

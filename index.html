@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aria · 音乐播放器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.2 9.6V21h5.3v-6h3v6h5.3V9.6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3 4.3 12.9a5.4 5.4 0 0 1 7.7-7.6 5.4 5.4 0 0 1 7.7 7.6Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><path d="M3.6 6h.01M3.6 12h.01M3.6 18h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="currentColor" stroke="none"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 8.5 12 19 4Z" fill="currentColor" stroke="none"/><path d="M5.5 5v14" stroke-width="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4l10.5 8L5 20Z" fill="currentColor" stroke="none"/><path d="M18.5 5v14" stroke-width="2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16.5 4H21v4.5"/><path d="M3 20 21 4"/><path d="M16.5 20H21v-4.5"/><path d="M14.2 14.3 21 20"/><path d="M3.4 4l5.2 4.7"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4"/><path d="M3 12V9.5A2.5 2.5 0 0 1 5.5 7H21"/><path d="m7 21-4-4 4-4"/><path d="M21 12v2.5A2.5 2.5 0 0 1 18.5 17H3"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4"/><path d="M3 12V9.5A2.5 2.5 0 0 1 5.5 7H21"/><path d="m7 21-4-4 4-4"/><path d="M21 12v2.5A2.5 2.5 0 0 1 18.5 17H3"/><text x="12" y="14.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none">1</text></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6.5 8.8H3v6.4h3.5L11 19Z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6.5 8.8H3v6.4h3.5L11 19Z"/><path d="m16 9.6 5 4.8M21 9.6l-5 4.8"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17.5 15.5V9l4-1v6.5"/><circle cx="16" cy="16" r="1.7"/><circle cx="20" cy="15" r="1.7"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M20 5H7a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 7 18h1v3l4-3h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="M9 10h7M9 13.5h4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A8.9 8.9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.55" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.55" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.55" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17"/><path d="M8.5 6.5V4.2h7v2.3"/><path d="M18.6 6.5 17.7 20H6.3L5.4 6.5"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+  <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.4h7.5A2.5 2.5 0 0 1 21 9.9v7.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/><path d="M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2 13.6 9l5.8 1.6-5.8 1.6L12 18l-1.6-5.8L4.6 10.6 10.4 9Z"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#34d3c4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14" fill="url(#brandGrad)" opacity=".16"/>
+          <circle cx="16" cy="16" r="8.6" fill="none" stroke="url(#brandGrad)" stroke-width="1.4" opacity=".9"/>
+          <circle cx="16" cy="16" r="2.6" fill="url(#brandGrad)"/>
+          <path d="M16 7.4v-2" stroke="url(#brandGrad)" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">Aria<span>音乐</span></div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item is-active" data-view="home">
+        <svg class="icon"><use href="#i-home"/></svg><span>发现</span>
+      </button>
+      <button class="nav-item" data-view="online">
+        <svg class="icon"><use href="#i-sparkle"/></svg><span>在线音乐</span>
+      </button>
+      <button class="nav-item" data-view="songs">
+        <svg class="icon"><use href="#i-music"/></svg><span>歌曲</span>
+      </button>
+      <button class="nav-item" data-view="albums">
+        <svg class="icon"><use href="#i-disc"/></svg><span>专辑</span>
+      </button>
+      <button class="nav-item" data-view="favorites">
+        <svg class="icon"><use href="#i-heart"/></svg><span>我喜欢的</span>
+      </button>
+    </nav>
+
+    <div class="nav-sec">
+      <div class="nav-sec-head">
+        <span>播放列表</span>
+        <button class="mini-btn" id="newPlaylistBtn" title="新建播放列表">
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+      </div>
+      <div class="nav playlist-nav" id="playlistNav"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" id="themeBtn">
+        <svg class="icon" id="themeIcon"><use href="#i-sun"/></svg><span id="themeLabel">浅色模式</span>
+      </button>
+      <div class="side-hint">
+        <svg class="icon"><use href="#i-folder-plus"/></svg>
+        <span>拖入本地音乐即可添加</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="ambient">
+      <div class="ambient-img" id="ambientImg"></div>
+      <div class="ambient-tint"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="search-wrap">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索歌曲、专辑或艺术家" autocomplete="off" spellcheck="false">
+        <kbd class="kbd-hint">Ctrl K</kbd>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="importBtn">
+          <svg class="icon"><use href="#i-folder-plus"/></svg>
+          <span>导入音乐</span>
+        </button>
+        <button class="icon-btn" id="npBtn" title="正在播放">
+          <svg class="icon"><use href="#i-lyrics"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="view" id="viewRoot"></div>
+  </main>
+
+  <section class="now-playing" id="nowPlaying" aria-hidden="true">
+    <div class="np-bg" id="npBg"></div>
+    <div class="np-tint"></div>
+
+    <header class="np-top">
+      <button class="icon-btn" id="npClose" title="收起">
+        <svg class="icon"><use href="#i-chevron-down"/></svg>
+      </button>
+      <div class="np-label">正在播放</div>
+      <button class="icon-btn" id="npQueueBtn" title="播放队列">
+        <svg class="icon"><use href="#i-queue"/></svg>
+      </button>
+    </header>
+
+    <div class="np-body">
+      <div class="np-art-col">
+        <div class="np-art" id="npArtWrap">
+          <img id="npArt" alt="专辑封面">
+        </div>
+        <div class="np-vis">
+          <canvas id="visCanvas"></canvas>
+        </div>
+      </div>
+      <div class="np-info">
+        <div class="np-head">
+          <div class="np-eyebrow" id="npAlbum">—</div>
+          <h1 class="np-title" id="npTitle">未在播放</h1>
+          <div class="np-artist" id="npArtist">导入音乐或播放示例曲目</div>
+          <div class="np-meta-row">
+            <button class="chip" id="npLike">
+              <svg class="icon"><use href="#i-heart"/></svg><span>喜欢</span>
+            </button>
+            <span class="np-tag" id="npTag">示例音轨</span>
+          </div>
+        </div>
+        <div class="np-lyrics" id="npLyrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="queue" id="queuePanel" aria-hidden="true">
+    <div class="queue-head">
+      <div>
+        <div class="queue-title">播放队列</div>
+        <div class="queue-sub" id="queueSub">0 首</div>
+      </div>
+      <button class="icon-btn" id="queueClose" title="关闭">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="queue-list" id="queueList"></div>
+    <div class="queue-foot">
+      <button class="text-btn" id="clearQueueBtn">
+        <svg class="icon"><use href="#i-trash"/></svg>清空队列
+      </button>
+    </div>
+  </aside>
+
+  <footer class="player">
+    <div class="player-now">
+      <button class="p-cover" id="pCoverBtn" title="打开正在播放">
+        <img id="pCoverImg" alt="">
+      </button>
+      <div class="p-meta">
+        <div class="p-title" id="pTitle">未在播放</div>
+        <div class="p-artist" id="pArtist">Aria 音乐播放器</div>
+      </div>
+      <button class="icon-btn like-btn" id="pLike" title="喜欢">
+        <svg class="icon"><use href="#i-heart"/></svg>
+      </button>
+    </div>
+
+    <div class="player-center">
+      <div class="controls">
+        <button class="icon-btn" id="shuffleBtn" title="随机播放">
+          <svg class="icon"><use href="#i-shuffle"/></svg>
+        </button>
+        <button class="icon-btn" id="prevBtn" title="上一首">
+          <svg class="icon"><use href="#i-prev"/></svg>
+        </button>
+        <button class="play-btn" id="playBtn" title="播放 / 暂停">
+          <svg class="icon"><use href="#i-play"/></svg>
+        </button>
+        <button class="icon-btn" id="nextBtn" title="下一首">
+          <svg class="icon"><use href="#i-next"/></svg>
+        </button>
+        <button class="icon-btn" id="repeatBtn" title="循环模式">
+          <svg class="icon"><use href="#i-repeat"/></svg>
+        </button>
+      </div>
+      <div class="progress-row">
+        <span class="time" id="curTime">0:00</span>
+        <div class="progress" id="progress">
+          <div class="progress-fill" id="progressFill"><i class="knob"></i></div>
+        </div>
+        <span class="time" id="durTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="icon-btn" id="volumeBtn" title="静音">
+        <svg class="icon"><use href="#i-volume"/></svg>
+      </button>
+      <div class="volume" id="volumeSlider"><div class="volume-fill" id="volumeFill"></div></div>
+      <button class="icon-btn" id="queueToggle" title="播放队列">
+        <svg class="icon"><use href="#i-queue"/></svg>
+      </button>
+      <button class="icon-btn" id="lyricsToggle" title="歌词">
+        <svg class="icon"><use href="#i-lyrics"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div class="drop-zone" id="dropZone">
+  <div class="drop-card">
+    <svg class="icon"><use href="#i-folder-plus"/></svg>
+    <div class="drop-title">松开即可导入</div>
+    <div class="drop-sub">支持 MP3、FLAC、WAV、M4A、OGG 与同名 LRC 歌词</div>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu" hidden></div>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fileInput" multiple accept="audio/*,.mp3,.flac,.wav,.m4a,.ogg,.aac,.lrc" hidden>
+
+<script src="data.js"></script>
+<script src="sources.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+<script src="events.js"></script>
+</body>
+</html>
