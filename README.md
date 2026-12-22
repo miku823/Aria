@@ -1,6 +1,6 @@
 # Aria · 音乐播放器
 
-Aria 是一款 Folia 风格的 Electron 桌面音乐播放器，主打简洁美观的界面与流畅的播放体验。内置本地音乐库管理，并接入网易云音乐与 QQ 音乐两大在线音源，支持搜索、在线播放、歌词、歌单导入与扫码登录。
+Aria 是一款  Electron 桌面音乐播放器，主打简洁美观的界面与流畅的播放体验。内置本地音乐库管理，并接入网易云音乐与 QQ 音乐两大在线音源，支持搜索、在线播放、歌词、歌单导入与扫码登录。
 
 > 当前仅打包并测试 **Windows x64** 平台。
 
@@ -35,7 +35,7 @@ Aria 是一款 Folia 风格的 Electron 桌面音乐播放器，主打简洁美�
 | 桌面框架 | Electron 45 |
 | 前端 | 原生 HTML / CSS / JavaScript（无构建步骤，直接加载） |
 | 网易云音源 | 主进程直接请求网易云公开接口（`musicApi.js`） |
-| QQ 音源 | 内嵌运行 [`@yakult-green-tea/qq-music-api@^3.3.9`](https://www.npmjs.com/package/@yakult-green-tea/qq-music-api)（与 Folia 同款），由 `qqMusicApi.js` 作为客户端调用本地 HTTP 服务 |
+| QQ 音源 | 内嵌运行 [`@yakult-green-tea/qq-music-api@^3.3.9`](https://www.npmjs.com/package/@yakult-green-tea/qq-music-api)，由 `qqMusicApi.js` 作为客户端调用本地 HTTP 服务 |
 | 打包 | `electron-packager`（`npm run dist`），启用 asar |
 
 ### QQ 内嵌服务说明
